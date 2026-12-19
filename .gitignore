@@ -1,0 +1,69 @@
+# 测试/运行日志与中间产物
+/logs/
+
+# 构建产物
+/tools/bin/
+/os/kernel.elf
+tools/xarch-*/xarch-*
+*.o
+*.a
+*.elf
+*.exe
+*.so
+*.bin
+*.dis
+*.i
+
+# 工具测试生成的中间文件
+*.log
+*.err
+*.out
+*.txt
+*.syms
+*.data
+*.od
+*.info
+*.text
+*.hex
+*.sec
+*.rel
+*.d
+*.dis
+*.lang
+*.line
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# 编辑器/系统
+.DS_Store
+*.swp
+
+# 测试运行时由 run.sh 生成的临时源文件/文件
+tools/xarch-gcc/tests/t_*.s
+tools/xarch-gcc/tests/libc_crt.s
+tools/xarch-gcc/tests/forced.h
+tools/xarch-gcc/tests/t_align.c
+tools/xarch-gcc/tests/t_atexit.c
+tools/xarch-gcc/tests/t_bigframe.c
+tools/xarch-gcc/tests/t_ctor_clobber.c
+tools/xarch-gcc/tests/t_forced.c
+tools/xarch-gcc/tests/t_multi_dup.c
+tools/xarch-gcc/tests/t_multi_unused.c
+tools/xarch-gcc/tests/t_no_newline.c
+tools/xarch-gcc/tests/t_ptr_comma.c
+tools/xarch-gcc/tests/t_startmain.c
+tools/xarch-gcc/tests/t_stat.c
+tools/xarch-gcc/tests/t_wp.c
+tools/xarch-gcc/tests/this_is_a_very_long_object_name.o
+tools/xarch-gcc/tests/t_return.lang
+tools/xarch-gcc/tests/dep_main.d
+tools/xarch-gcc/tests/dep_custom.d
+tools/xarch-gcc/tests/t_align.dis
+tools/xarch-gcc/tests/t_complex_g.line
+tools/xarch-gcc/tests/v.out
+tools/xarch-ar/tests/t_one.s
+tools/xarch-ar/tests/t_two.s
+tools/xarch-ar/tests/extract/

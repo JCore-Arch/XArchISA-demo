@@ -1,0 +1,190 @@
+mnemonic,extension,format,opcode,funct3,funct7,funct6,funct5,funct2,quadrant,imm,xarch_len,as,sim,cc,objdump,notes
+lui,RV64I,U,0x37,,,,,,,imm[31:12],6,Y,Y,Y,Y,
+auipc,RV64I,U,0x17,,,,,,,imm[31:12],6,Y,Y,Y,Y,
+jal,RV64I,J,0x6F,,,,,,,imm[20|10:1|11|19:12],6,Y,Y,Y,Y,
+jalr,RV64I,I,0x67,0,,,,,,imm[11:0],6,Y,Y,Y,Y,
+lb,RV64I,I,0x03,0,,,,,,imm[11:0],6,Y,Y,Y,Y,
+lh,RV64I,I,0x03,1,,,,,,imm[11:0],6,Y,Y,Y,Y,
+lw,RV64I,I,0x03,2,,,,,,imm[11:0],6,Y,Y,Y,Y,
+ld,RV64I,I,0x03,3,,,,,,imm[11:0],6,Y,Y,Y,Y,
+lbu,RV64I,I,0x03,4,,,,,,imm[11:0],6,Y,Y,Y,Y,
+lhu,RV64I,I,0x03,5,,,,,,imm[11:0],6,Y,Y,Y,Y,
+lwu,RV64I,I,0x03,6,,,,,,imm[11:0],6,Y,Y,Y,Y,
+addi,RV64I,I,0x13,0,,,,,,imm[11:0],6,Y,Y,Y,Y,
+slti,RV64I,I,0x13,2,,,,,,imm[11:0],6,Y,Y,Y,Y,
+sltiu,RV64I,I,0x13,3,,,,,,imm[11:0],6,Y,Y,Y,Y,
+xori,RV64I,I,0x13,4,,,,,,imm[11:0],6,Y,Y,Y,Y,
+ori,RV64I,I,0x13,6,,,,,,imm[11:0],6,Y,Y,Y,Y,
+andi,RV64I,I,0x13,7,,,,,,imm[11:0],6,Y,Y,Y,Y,
+slli,RV64I,I,0x13,1,,0x00,,,,shamt[5:0],6,Y,Y,Y,Y,
+srli,RV64I,I,0x13,5,,0x00,,,,shamt[5:0],6,Y,Y,Y,Y,
+srai,RV64I,I,0x13,5,,0x10,,,,shamt[5:0],6,Y,Y,Y,Y,
+sb,RV64I,S,0x23,0,,,,,,imm[11:5|4:0],6,Y,Y,Y,Y,
+sh,RV64I,S,0x23,1,,,,,,imm[11:5|4:0],6,Y,Y,Y,Y,
+sw,RV64I,S,0x23,2,,,,,,imm[11:5|4:0],6,Y,Y,Y,Y,
+sd,RV64I,S,0x23,3,,,,,,imm[11:5|4:0],6,Y,Y,Y,Y,
+beq,RV64I,B,0x63,0,,,,,,imm[12|10:5|4:1|11],6,Y,Y,Y,Y,
+bne,RV64I,B,0x63,1,,,,,,imm[12|10:5|4:1|11],6,Y,Y,Y,Y,
+blt,RV64I,B,0x63,4,,,,,,imm[12|10:5|4:1|11],6,Y,Y,Y,Y,
+bge,RV64I,B,0x63,5,,,,,,imm[12|10:5|4:1|11],6,Y,Y,Y,Y,
+bltu,RV64I,B,0x63,6,,,,,,imm[12|10:5|4:1|11],6,Y,Y,Y,Y,
+bgeu,RV64I,B,0x63,7,,,,,,imm[12|10:5|4:1|11],6,Y,Y,Y,Y,
+add,RV64I,R,0x33,0,0x00,,,,,,6,Y,Y,Y,Y,
+sub,RV64I,R,0x33,0,0x20,,,,,,6,Y,Y,Y,Y,
+sll,RV64I,R,0x33,1,0x00,,,,,,6,Y,Y,Y,Y,
+slt,RV64I,R,0x33,2,0x00,,,,,,6,Y,Y,Y,Y,
+sltu,RV64I,R,0x33,3,0x00,,,,,,6,Y,Y,Y,Y,
+xor,RV64I,R,0x33,4,0x00,,,,,,6,Y,Y,Y,Y,
+srl,RV64I,R,0x33,5,0x00,,,,,,6,Y,Y,Y,Y,
+sra,RV64I,R,0x33,5,0x20,,,,,,6,Y,Y,Y,Y,
+or,RV64I,R,0x33,6,0x00,,,,,,6,Y,Y,Y,Y,
+and,RV64I,R,0x33,7,0x00,,,,,,6,Y,Y,Y,Y,
+addiw,RV64I,I,0x1B,0,,,,,,imm[11:0],6,Y,Y,Y,Y,
+slliw,RV64I,I,0x1B,1,0x00,,,,,shamt[4:0],6,Y,Y,Y,Y,
+srliw,RV64I,I,0x1B,5,0x00,,,,,shamt[4:0],6,Y,Y,Y,Y,
+sraiw,RV64I,I,0x1B,5,0x20,,,,,shamt[4:0],6,Y,Y,Y,Y,
+addw,RV64I,R,0x3B,0,0x00,,,,,,6,Y,Y,Y,Y,
+subw,RV64I,R,0x3B,0,0x20,,,,,,6,Y,Y,Y,Y,
+sllw,RV64I,R,0x3B,1,0x00,,,,,,6,Y,Y,Y,Y,
+srlw,RV64I,R,0x3B,5,0x00,,,,,,6,Y,Y,Y,Y,
+sraw,RV64I,R,0x3B,5,0x20,,,,,,6,Y,Y,Y,Y,
+fence,RV64I,I,0x0F,0,,,,,,fm|pred|succ,6,Y,Y,—,Y,
+fence.i,Zifencei,I,0x0F,1,,,,,,,6,Y,Y,—,Y,
+ecall,Priv,SYSTEM,0x73,0,,,,,,0x000,6,Y,Y,—,Y,
+ebreak,Priv,SYSTEM,0x73,0,,,,,,0x001,6,Y,Y,—,Y,
+sret,Priv,SYSTEM,0x73,0,,,,,,0x102,6,—,—,—,—,特权态
+mret,Priv,SYSTEM,0x73,0,,,,,,0x302,6,Y,—,—,—,特权态
+wfi,Priv,SYSTEM,0x73,0,,,,,,0x105,6,Y,—,—,—,特权态
+sfence.vma,Priv,SYSTEM,0x73,0,0x09,,,,,rs2|0x120,6,—,—,—,—,特权态
+csrrw,Zicsr,I,0x73,1,,,,,,csr[11:0],6,Y,Y,—,Y,
+csrrs,Zicsr,I,0x73,2,,,,,,csr[11:0],6,Y,Y,—,Y,
+csrrc,Zicsr,I,0x73,3,,,,,,csr[11:0],6,Y,Y,—,Y,
+csrrwi,Zicsr,I,0x73,5,,,,,,csr[11:0],6,Y,Y,—,Y,
+csrrsi,Zicsr,I,0x73,6,,,,,,csr[11:0],6,Y,Y,—,Y,
+csrrci,Zicsr,I,0x73,7,,,,,,csr[11:0],6,Y,Y,—,Y,
+mul,M,R,0x33,0,0x01,,,,,,6,Y,Y,Y,Y,
+mulh,M,R,0x33,1,0x01,,,,,,6,Y,Y,Y,Y,
+mulhsu,M,R,0x33,2,0x01,,,,,,6,Y,Y,Y,Y,
+mulhu,M,R,0x33,3,0x01,,,,,,6,Y,Y,Y,Y,
+div,M,R,0x33,4,0x01,,,,,,6,Y,Y,Y,Y,
+divu,M,R,0x33,5,0x01,,,,,,6,Y,Y,Y,Y,
+rem,M,R,0x33,6,0x01,,,,,,6,Y,Y,Y,Y,
+remu,M,R,0x33,7,0x01,,,,,,6,Y,Y,Y,Y,
+mulw,M,R,0x3B,0,0x01,,,,,,6,Y,Y,Y,Y,
+divw,M,R,0x3B,4,0x01,,,,,,6,Y,Y,Y,Y,
+divuw,M,R,0x3B,5,0x01,,,,,,6,Y,Y,Y,Y,
+remw,M,R,0x3B,6,0x01,,,,,,6,Y,Y,Y,Y,
+remuw,M,R,0x3B,7,0x01,,,,,,6,Y,Y,Y,Y,
+lr.w,A,R,0x2F,2,,,0x02,,,,6,Y,Y,—,Y,aq/rl 位；rs2=0
+lr.d,A,R,0x2F,3,,,0x02,,,,6,Y,Y,—,Y,aq/rl 位；rs2=0
+sc.w,A,R,0x2F,2,,,0x03,,,,6,Y,Y,—,Y,aq/rl 位；
+sc.d,A,R,0x2F,3,,,0x03,,,,6,Y,Y,—,Y,aq/rl 位；
+amoswap.w,A,R,0x2F,2,,,0x01,,,,6,Y,Y,—,Y,aq/rl 位；
+amoswap.d,A,R,0x2F,3,,,0x01,,,,6,Y,Y,—,Y,aq/rl 位；
+amoadd.w,A,R,0x2F,2,,,0x00,,,,6,Y,Y,—,Y,aq/rl 位；
+amoadd.d,A,R,0x2F,3,,,0x00,,,,6,Y,Y,—,Y,aq/rl 位；
+amoxor.w,A,R,0x2F,2,,,0x04,,,,6,Y,Y,—,Y,aq/rl 位；
+amoxor.d,A,R,0x2F,3,,,0x04,,,,6,Y,Y,—,Y,aq/rl 位；
+amoand.w,A,R,0x2F,2,,,0x0C,,,,6,Y,Y,—,Y,aq/rl 位；
+amoand.d,A,R,0x2F,3,,,0x0C,,,,6,Y,Y,—,Y,aq/rl 位；
+amoor.w,A,R,0x2F,2,,,0x08,,,,6,Y,Y,—,Y,aq/rl 位；
+amoor.d,A,R,0x2F,3,,,0x08,,,,6,Y,Y,—,Y,aq/rl 位；
+amomin.w,A,R,0x2F,2,,,0x10,,,,6,Y,Y,—,Y,aq/rl 位；
+amomin.d,A,R,0x2F,3,,,0x10,,,,6,Y,Y,—,Y,aq/rl 位；
+amomax.w,A,R,0x2F,2,,,0x14,,,,6,Y,Y,—,Y,aq/rl 位；
+amomax.d,A,R,0x2F,3,,,0x14,,,,6,Y,Y,—,Y,aq/rl 位；
+amominu.w,A,R,0x2F,2,,,0x18,,,,6,Y,Y,—,Y,aq/rl 位；
+amominu.d,A,R,0x2F,3,,,0x18,,,,6,Y,Y,—,Y,aq/rl 位；
+amomaxu.w,A,R,0x2F,2,,,0x1C,,,,6,Y,Y,—,Y,aq/rl 位；
+amomaxu.d,A,R,0x2F,3,,,0x1C,,,,6,Y,Y,—,Y,aq/rl 位；
+flw,F,I,0x07,2,,,,,,imm[11:0],6,—,—,—,—,FP load
+fsw,F,S,0x27,2,,,,,,imm[11:0],6,—,—,—,—,FP store
+fmadd.s,F,R4,0x43,rm,,,,,,fmt=00,6,—,—,—,—,rs3[31:27]
+fmsub.s,F,R4,0x47,rm,,,,,,fmt=00,6,—,—,—,—,rs3[31:27]
+fnmsub.s,F,R4,0x4B,rm,,,,,,fmt=00,6,—,—,—,—,rs3[31:27]
+fnmadd.s,F,R4,0x4F,rm,,,,,,fmt=00,6,—,—,—,—,rs3[31:27]
+fadd.s,F,R,0x53,rm,0x00,,,,,,6,—,—,—,—,
+fsub.s,F,R,0x53,rm,0x04,,,,,,6,—,—,—,—,
+fmul.s,F,R,0x53,rm,0x08,,,,,,6,—,—,—,—,
+fdiv.s,F,R,0x53,rm,0x0C,,,,,,6,—,—,—,—,
+fsqrt.s,F,R,0x53,rm,0x2C,,,,,,6,—,—,—,—,rs2=0（fsqrt）
+fsgnj.s,F,R,0x53,0,0x10,,,,,,6,—,—,—,—,
+fsgnjn.s,F,R,0x53,1,0x10,,,,,,6,—,—,—,—,
+fsgnjx.s,F,R,0x53,2,0x10,,,,,,6,—,—,—,—,
+fmin.s,F,R,0x53,0,0x14,,,,,,6,—,—,—,—,
+fmax.s,F,R,0x53,1,0x14,,,,,,6,—,—,—,—,
+fcvt.w.s,F,R,0x53,rm,0x60,,,,,,6,—,—,—,—,rs2=0
+fcvt.wu.s,F,R,0x53,rm,0x60,,,,,,6,—,—,—,—,rs2=1
+fmv.x.w,F,R,0x53,0,0x70,,,,,,6,—,—,—,—,rs2=0
+feq.s,F,R,0x53,2,0x50,,,,,,6,—,—,—,—,
+flt.s,F,R,0x53,1,0x50,,,,,,6,—,—,—,—,
+fle.s,F,R,0x53,0,0x50,,,,,,6,—,—,—,—,
+fclass.s,F,R,0x53,1,0x70,,,,,,6,—,—,—,—,rs2=0
+fcvt.s.w,F,R,0x53,rm,0x68,,,,,,6,—,—,—,—,rs2=0
+fcvt.s.wu,F,R,0x53,rm,0x68,,,,,,6,—,—,—,—,rs2=1
+fmv.w.x,F,R,0x53,0,0x78,,,,,,6,—,—,—,—,rs2=0
+fld,D,I,0x07,3,,,,,,imm[11:0],6,—,—,—,—,
+fsd,D,S,0x27,3,,,,,,imm[11:0],6,—,—,—,—,
+fmadd.d,D,R4,0x43,rm,,,,,,fmt=01,6,—,—,—,—,rs3[31:27]
+fmsub.d,D,R4,0x47,rm,,,,,,fmt=01,6,—,—,—,—,rs3[31:27]
+fnmsub.d,D,R4,0x4B,rm,,,,,,fmt=01,6,—,—,—,—,rs3[31:27]
+fnmadd.d,D,R4,0x4F,rm,,,,,,fmt=01,6,—,—,—,—,rs3[31:27]
+fadd.d,D,R,0x53,rm,0x01,,,,,,6,—,—,—,—,
+fsub.d,D,R,0x53,rm,0x05,,,,,,6,—,—,—,—,
+fmul.d,D,R,0x53,rm,0x09,,,,,,6,—,—,—,—,
+fdiv.d,D,R,0x53,rm,0x0D,,,,,,6,—,—,—,—,
+fsqrt.d,D,R,0x53,rm,0x2D,,,,,,6,—,—,—,—,rs2=0（fsqrt）
+fsgnj.d,D,R,0x53,0,0x11,,,,,,6,—,—,—,—,
+fsgnjn.d,D,R,0x53,1,0x11,,,,,,6,—,—,—,—,
+fsgnjx.d,D,R,0x53,2,0x11,,,,,,6,—,—,—,—,
+fmin.d,D,R,0x53,0,0x15,,,,,,6,—,—,—,—,
+fmax.d,D,R,0x53,1,0x15,,,,,,6,—,—,—,—,
+fcvt.s.d,D,R,0x53,rm,0x20,,,,,,6,—,—,—,—,rs2=1
+fcvt.d.s,D,R,0x53,rm,0x21,,,,,,6,—,—,—,—,rs2=0
+feq.d,D,R,0x53,2,0x51,,,,,,6,—,—,—,—,
+flt.d,D,R,0x53,1,0x51,,,,,,6,—,—,—,—,
+fle.d,D,R,0x53,0,0x51,,,,,,6,—,—,—,—,
+fclass.d,D,R,0x53,1,0x71,,,,,,6,—,—,—,—,rs2=0
+fcvt.w.d,D,R,0x53,rm,0x61,,,,,,6,—,—,—,—,rs2=0
+fcvt.wu.d,D,R,0x53,rm,0x61,,,,,,6,—,—,—,—,rs2=1
+fcvt.d.w,D,R,0x53,rm,0x69,,,,,,6,—,—,—,—,rs2=0
+fcvt.d.wu,D,R,0x53,rm,0x69,,,,,,6,—,—,—,—,rs2=1
+fmv.x.d,D,R,0x53,0,0x71,,,,,,6,—,—,—,—,rs2=0
+fmv.d.x,D,R,0x53,0,0x79,,,,,,6,—,—,—,—,rs2=0
+c.addi4spn,C,RVC,,0,,,,,0,,4,Y,Y,—,Y,nzuimm
+c.fld,C,RVC,,1,,,,,0,,4,—,—,—,—,uimm（RV64）
+c.lw,C,RVC,,2,,,,,0,,4,Y,Y,—,Y,uimm
+c.ld,C,RVC,,3,,,,,0,,4,Y,Y,—,Y,uimm（RV64）
+c.fsd,C,RVC,,5,,,,,0,,4,—,—,—,—,uimm
+c.sw,C,RVC,,6,,,,,0,,4,Y,Y,—,Y,uimm
+c.sd,C,RVC,,7,,,,,0,,4,Y,Y,—,Y,uimm（RV64）
+c.nop,C,RVC,,0,,,,,1,,4,Y,Y,—,Y,"rd=0, imm=0"
+c.addi,C,RVC,,0,,,,,1,,4,Y,Y,—,Y,imm
+c.addiw,C,RVC,,1,,,,,1,,4,Y,Y,—,Y,RV64；RV32 为 c.jal
+c.li,C,RVC,,2,,,,,1,,4,Y,Y,—,Y,imm
+c.addi16sp,C,RVC,,3,,,,,1,,4,Y,Y,—,Y,rd=2
+c.lui,C,RVC,,3,,,,,1,,4,Y,Y,—,Y,"rd!=0,2"
+c.srli,C,RVC,,4,,,,00,1,,4,Y,Y,—,Y,shamt
+c.srai,C,RVC,,4,,,,01,1,,4,Y,Y,—,Y,shamt
+c.andi,C,RVC,,4,,,,10,1,,4,Y,Y,—,Y,imm
+c.sub,C,RVC,,4,,,,11,1,,4,Y,Y,—,Y,funct2=00
+c.xor,C,RVC,,4,,,,11,1,,4,Y,Y,—,Y,funct2=01
+c.or,C,RVC,,4,,,,11,1,,4,Y,Y,—,Y,funct2=10
+c.and,C,RVC,,4,,,,11,1,,4,Y,Y,—,Y,funct2=11
+c.subw,C,RVC,,4,,,,11,1,,4,Y,Y,—,Y,"funct2=00, bit12=1"
+c.addw,C,RVC,,4,,,,11,1,,4,Y,Y,—,Y,"funct2=01, bit12=1"
+c.j,C,RVC,,5,,,,,1,,4,Y,Y,—,Y,imm
+c.beqz,C,RVC,,6,,,,,1,,4,Y,Y,—,Y,imm
+c.bnez,C,RVC,,7,,,,,1,,4,Y,Y,—,Y,imm
+c.slli,C,RVC,,0,,,,,2,,4,Y,Y,—,Y,shamt
+c.fldsp,C,RVC,,1,,,,,2,,4,—,—,—,—,uimm（RV64）
+c.lwsp,C,RVC,,2,,,,,2,,4,Y,Y,—,Y,uimm
+c.ldsp,C,RVC,,3,,,,,2,,4,Y,Y,—,Y,uimm（RV64）
+c.jr,C,RVC,,4,,,,,2,,4,Y,Y,—,Y,"bit12=0, rs2=0, rd!=0"
+c.mv,C,RVC,,4,,,,,2,,4,Y,Y,—,Y,"bit12=0, rs2!=0"
+c.ebreak,C,RVC,,4,,,,,2,,4,Y,Y,—,Y,"bit12=1, rd=0, rs2=0"
+c.jalr,C,RVC,,4,,,,,2,,4,Y,Y,—,Y,"bit12=1, rs2=0, rd!=0"
+c.add,C,RVC,,4,,,,,2,,4,Y,Y,—,Y,"bit12=1, rs2!=0"
+c.fsdsp,C,RVC,,5,,,,,2,,4,—,—,—,—,uimm
+c.swsp,C,RVC,,6,,,,,2,,4,Y,Y,—,Y,uimm
+c.sdsp,C,RVC,,7,,,,,2,,4,Y,Y,—,Y,uimm
